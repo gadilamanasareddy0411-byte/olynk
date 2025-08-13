@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Hype Like a Pro</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="bg-white text-[#333F55] font-sans">
+  <!-- Header -->
+  <header class="bg-[#1E293B] text-white py-6 text-center">
+    <h1 class="text-3xl font-bold">Build Hype Like a Pro</h1>
+    <p class="text-sm mt-1">Generate your 10-day marketing campaign calendar</p>
+  </header>
+
+  <!-- Form Section -->
+  <main class="max-w-2xl mx-auto p-6">
+    <!-- Form -->
+    <form id="hypeForm" class="space-y-4 bg-[#F1F5F9] p-6 rounded-lg shadow-lg">
+      <!-- Product Name -->
+      <div>
+        <label for="productName" class="block font-semibold">Product Name</label>
+        <input type="text" id="productName" name="productName" placeholder="Enter product name"
+          required
+          class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B92F6]" />
+      </div>
+
+      <!-- Launch Date -->
+      <div>
+        <label for="launchDate" class="block font-semibold">Launch Date</label>
+        <input type="date" id="launchDate" name="launchDate" required
+          class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B92F6]" />
+      </div>
+
+      <!-- Target Audience -->
+      <div>
+        <label for="audience" class="block font-semibold">Target Audience</label>
+        <input type="text" id="audience" name="audience" placeholder="e.g., GenZ, Millennials, Luxury Shoppers"
+          class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B92F6]" />
+      </div>
+
+      <!-- Brand Vibe -->
+      <div>
+        <label for="brandVibe" class="block font-semibold">Brand Vibe</label>
+        <select id="brandVibe" name="brandVibe" required
+          class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-[#3B92F6]">
+          <option value="">Select a vibe</option>
+          <option value="fun">Fun</option>
+          <option value="minimal">Minimal</option>
+          <option value="luxury">Luxury</option>
+          <option value="genz">GenZ</option>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit"
+          class="bg-[#3B92F6] hover:bg-[#01772C] text-white px-6 py-2 rounded-md font-semibold transform hover:scale-105 transition duration-200">
+          Generate Calendar
+        </button>
+      </div>
+    </form>
+
+    <!-- Loading Spinner -->
+    <div id="loading" class="hidden flex justify-center mt-6 items-center">
+      <div class="w-8 h-8 border-4 border-[#3B92F6] border-t-transparent rounded-full animate-spin"></div>
+      <span class="ml-2 text-sm">Cooking up your hype plan...</span>
+    </div>
+
+    <!-- Calendar Output -->
+    <section id="calendarOutput" class="hidden mt-6">
+      <h2 class="text-xl font-bold mb-4">Your Campaign Calendar</h2>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap gap-3 mb-4">
+        <button id="regenerateBtn"
+          class="bg-[#3B92F6] hover:bg-[#01772C] text-white px-4 py-2 rounded-md font-semibold">
+          Regenerate
+        </button>
+        <button id="downloadBtn"
+          class="bg-[#FF7189] hover:bg-[#01772C] text-white px-4 py-2 rounded-md font-semibold">
+          Download PDF
+        </button>
+        <button id="shareTwitter"
+          class="bg-[#1DA1F2] hover:bg-[#0d8ddb] text-white px-4 py-2 rounded-md font-semibold">
+          Share on Twitter
+        </button>
+        <button id="shareLinkedIn"
+          class="bg-[#0077B5] hover:bg-[#005983] text-white px-4 py-2 rounded-md font-semibold">
+          Share on LinkedIn
+        </button>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div id="calendarGrid" class="grid gap-4 md:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <!-- html2pdf.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <!-- Link to JS -->
+  <script src="script.js"></script>
+</body>
+</html>
